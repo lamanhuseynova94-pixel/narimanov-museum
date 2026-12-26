@@ -1,95 +1,104 @@
 
 <script>
-const buttons = document.querySelectorAll('[data-lang]');
-const articles = document.querySelectorAll('article');
+document.addEventListener('DOMContentLoaded', function () {
 
-const interfaceTexts = {
-  az: {
-    eyebrow: "Nəriman Nərimanovun Xatirə Muzeyi",
-    heading: "Nəriman Nərimanovun oğlu Nəcəfə bitməmiş məktubu",
-    date: "Moskva · 28 yanvar 1925-ci il",
-    buttons: [
-      "AZ · Azərbaycan",
-      "RU · Русский",
-      "EN · English"
-    ],
-    note: "Mətnin dilini seçmək üçün yuxarıdakı düymələrdən istifadə edin.",
-    title: "N. Nərimanov — Nəcəfə bitməmiş məktub",
-    description: "Nəriman Nərimanovun 28 yanvar 1925-ci il tarixli, oğlu Nəcəfə ünvanladığı bitməmiş məktub — Azərbaycan, rus və ingilis dillərində."
-  },
+  const buttons = document.querySelectorAll('[data-lang]');
+  const articles = document.querySelectorAll('article');
 
-  ru: {
-    eyebrow: "Мемориальный музей Н. Нариманова",
-    heading: "Незавершённое письмо Н. Нариманова своему сыну Наджафу",
-    date: "Москва · 28 января 1925 года",
-    buttons: [
-      "AZ · Азербайджанский",
-      "RU · Русский",
-      "EN · Английский"
-    ],
-    note: "Для выбора языка текста используйте кнопки выше.",
-    title: "Н. Нариманов — Незавершённое письмо Наджафу",
-    description: "Незавершённое письмо Н. Нариманова своему сыну Наджафу от 28 января 1925 года — на азербайджанском, русском и английском языках."
-  },
+  const interfaceTexts = {
+    az: {
+      eyebrow: "Nəriman Nərimanovun Xatirə Muzeyi",
+      heading: "Nəriman Nərimanovun oğlu Nəcəfə bitməmiş məktubu",
+      date: "Moskva · 28 yanvar 1925-ci il",
+      buttons: [
+        "AZ · Azərbaycan",
+        "RU · Русский",
+        "EN · English"
+      ],
+      note: "Mətnin dilini seçmək üçün yuxarıdakı düymələrdən istifadə edin.",
+      title: "N. Nərimanov — Nəcəfə bitməmiş məktub",
+      description: "Nəriman Nərimanovun 28 yanvar 1925-ci il tarixli, oğlu Nəcəfə ünvanladığı bitməmiş məktub."
+    },
 
-  en: {
-    eyebrow: "N. Narimanov Memorial Museum",
-    heading: "N. Narimanov's Unfinished Letter to His Son Najaf",
-    date: "Moscow · 28 January 1925",
-    buttons: [
-      "AZ · Azerbaijani",
-      "RU · Russian",
-      "EN · English"
-    ],
-    note: "Select a language using the buttons above.",
-    title: "N. Narimanov — Unfinished Letter to Najaf",
-    description: "N. Narimanov's unfinished letter to his son Najaf, dated 28 January 1925 — in Azerbaijani, Russian and English."
+    ru: {
+      eyebrow: "Мемориальный музей Н. Нариманова",
+      heading: "Незавершённое письмо Н. Нариманова своему сыну Наджафу",
+      date: "Москва · 28 января 1925 года",
+      buttons: [
+        "AZ · Азербайджанский",
+        "RU · Русский",
+        "EN · Английский"
+      ],
+      note: "Для выбора языка текста используйте кнопки выше.",
+      title: "Н. Нариманов — Незавершённое письмо Наджафу",
+      description: "Незавершённое письмо Н. Нариманова своему сыну Наджафу от 28 января 1925 года."
+    },
+
+    en: {
+      eyebrow: "N. Narimanov Memorial Museum",
+      heading: "N. Narimanov's Unfinished Letter to His Son Najaf",
+      date: "Moscow · 28 January 1925",
+      buttons: [
+        "AZ · Azerbaijani",
+        "RU · Russian",
+        "EN · English"
+      ],
+      note: "Select a language using the buttons above.",
+      title: "N. Narimanov — Unfinished Letter to Najaf",
+      description: "N. Narimanov's unfinished letter to his son Najaf, dated 28 January 1925."
+    }
+  };
+
+  function showLang(lang) {
+    const texts = interfaceTexts[lang];
+    if (!texts) return;
+
+    articles.forEach(article => {
+      article.classList.toggle('active', article.id === lang);
+    });
+
+    const eyebrow = document.querySelector('header .eyebrow');
+    const heading = document.querySelector('header h1');
+    const date = document.querySelector('header p');
+    const note = document.querySelector('.note');
+    const description = document.querySelector('meta[name="description"]');
+
+    if (eyebrow) eyebrow.textContent = texts.eyebrow;
+    if (heading) heading.textContent = texts.heading;
+    if (date) date.textContent = texts.date;
+    if (note) note.textContent = texts.note;
+
+    if (description) {
+      description.setAttribute('content', texts.description);
+    }
+
+    buttons.forEach((button, index) => {
+      if (texts.buttons[index]) {
+        button.textContent = texts.buttons[index];
+      }
+
+      button.setAttribute(
+        'aria-pressed',
+        String(button.dataset.lang === lang)
+      );
+    });
+
+    document.documentElement.lang = lang;
+    document.title = texts.title;
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
   }
-};
 
-function showLang(lang) {
-  const texts = interfaceTexts[lang];
-
-  // Məktubun uyğun dildə olan hissəsini göstərir
-  articles.forEach(article => {
-    article.classList.toggle('active', article.id === lang);
+  buttons.forEach(button => {
+    button.addEventListener('click', function () {
+      showLang(this.dataset.lang);
+    });
   });
 
-  // Başlıq və muzey məlumatlarını dəyişir
-  document.querySelector('header .eyebrow').textContent = texts.eyebrow;
-  document.querySelector('header h1').textContent = texts.heading;
-  document.querySelector('header p').textContent = texts.date;
+  showLang('az');
 
-  // Dil düymələrinin yazılarını dəyişir
-  buttons.forEach((button, index) => {
-    button.textContent = texts.buttons[index];
-    button.setAttribute(
-      'aria-pressed',
-      String(button.dataset.lang === lang)
-    );
-  });
-
-  // Aşağıdakı izah mətnini dəyişir
-  document.querySelector('.note').textContent = texts.note;
-
-  // Brauzer səhifəsinin dilini və adını dəyişir
-  document.documentElement.lang = lang;
-  document.title = texts.title;
-
-  // Səhifənin təsvirini dəyişir
-  document.querySelector('meta[name="description"]')
-    .setAttribute('content', texts.description);
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// Dil düymələrinə klik funksiyası
-buttons.forEach(button => {
-  button.addEventListener('click', () => {
-    showLang(button.dataset.lang);
-  });
 });
-
-// Səhifə ilk açıldıqda Azərbaycan dili aktiv olsun
-showLang('az');
 </script>

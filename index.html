@@ -18,11 +18,36 @@ body {
 header {
     background: #263c35;
     color: white;
-    padding: 40px 15px;
+    padding: 30px 15px;
+}
+
+.header-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.header-logo img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.header-title {
+    text-align: left;
 }
 
 h1 {
     font-size: 25px;
+    margin: 0;
+}
+
+.header-title p {
+    margin: 8px 0 0;
+    letter-spacing: 2px;
 }
 
 main {
@@ -90,20 +115,25 @@ footer {
         padding: 20px 15px;
     }
 
+    .header-logo {
+        gap: 10px;
+    }
+
+    .header-logo img {
+        width: 65px;
+        height: 65px;
+    }
+
     h1 {
-        font-size: 21px;
+        font-size: 17px;
+    }
+
+    .header-title p {
+        font-size: 11px;
+        letter-spacing: 1px;
     }
 }
-</style>
-</head>
 
-<body>
-
-<header>
-<h1>N. NARIMANOV MEMORIAL MUSEUM</h1>
-<p>HISTORIC LETTERS</p>
-</header>
-<style>
 .museum-gallery {
     max-width: 1050px;
     margin: 35px auto 25px;
@@ -162,22 +192,42 @@ footer {
     }
 }
 </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-logo">
+
+        <img
+        src="PHOTO-2025-04-07-12-16-59-removebg-preview.png"
+        alt="N. Narimanov Memorial Museum Logo">
+
+        <div class="header-title">
+            <h1>N. NARIMANOV MEMORIAL MUSEUM</h1>
+            <p>HISTORIC LETTERS</p>
+        </div>
+
+    </div>
+</header>
 
 <section class="museum-gallery">
 
-  <div class="gallery-subtitle">
-    <p class="az">
-        Nəriman Nərimanovun Xatirə Muzeyinin ekspozisiyası və tarixi interyeri
-    </p>
+    <div class="gallery-subtitle">
 
-    <p class="en">
-        The exhibition and historical interior of the Nariman Narimanov Memorial Museum
-    </p>
+        <p class="az">
+            Nəriman Nərimanovun Xatirə Muzeyinin ekspozisiyası və tarixi interyeri
+        </p>
 
-    <p class="ru">
-        Экспозиция и исторический интерьер Мемориального музея Наримана Нариманова
-    </p>
-</div>
+        <p class="en">
+            The exhibition and historical interior of the Nariman Narimanov Memorial Museum
+        </p>
+
+        <p class="ru">
+            Экспозиция и исторический интерьер Мемориального музея Наримана Нариманова
+        </p>
+
+    </div>
 
     <div class="gallery-grid">
 
@@ -196,63 +246,64 @@ footer {
     </div>
 
 </section>
+
 <main>
 
 <div class="intro">
-<h2 id="mainTitle">Tarixi məktublarla tanış olun</h2>
-<p id="mainDesc">
-Nəriman Nərimanovun tarixi məktublarını oxuyun və irsimizi kəşf edin.
-</p>
+    <h2 id="mainTitle">Tarixi məktublarla tanış olun</h2>
+    <p id="mainDesc">
+        Nəriman Nərimanovun tarixi məktublarını oxuyun və irsimizi kəşf edin.
+    </p>
 </div>
 
 <div class="languages">
-<button id="btnAz" class="active" onclick="changeLanguage('az')">AZ</button>
-<button id="btnRu" onclick="changeLanguage('ru')">RU</button>
-<button id="btnEn" onclick="changeLanguage('en')">EN</button>
+    <button id="btnAz" class="active" onclick="changeLanguage('az')">AZ</button>
+    <button id="btnRu" onclick="changeLanguage('ru')">RU</button>
+    <button id="btnEn" onclick="changeLanguage('en')">EN</button>
 </div>
 
 <div id="letters">
 
 <article>
-<h2 data-title="najaf"></h2>
-<p data-date="najaf"></p>
-<p data-desc="najaf"></p>
-<a class="letter-link" href="narimanov_letter_trilingual_qr_page.html" data-link="najaf"></a>
+    <h2 data-title="najaf"></h2>
+    <p data-date="najaf"></p>
+    <p data-desc="najaf"></p>
+    <a class="letter-link" href="narimanov_letter_trilingual_qr_page.html" data-link="najaf"></a>
 </article>
 
 <article>
-<h2 data-title="lenin"></h2>
-<p data-date="lenin"></p>
-<p data-desc="lenin"></p>
-<a class="letter-link" href="lenin_letter.html" data-link="lenin"></a>
+    <h2 data-title="lenin"></h2>
+    <p data-date="lenin"></p>
+    <p data-desc="lenin"></p>
+    <a class="letter-link" href="lenin_letter.html" data-link="lenin"></a>
 </article>
 
 <article>
-<h2 data-title="gulsum"></h2>
-<p data-date="gulsum"></p>
-<p data-desc="gulsum"></p>
-<a class="letter-link" href="gulsum_letter.html" data-link="gulsum"></a>
+    <h2 data-title="gulsum"></h2>
+    <p data-date="gulsum"></p>
+    <p data-desc="gulsum"></p>
+    <a class="letter-link" href="gulsum_letter.html" data-link="gulsum"></a>
 </article>
 
 <article>
-<h2 data-title="ataturk"></h2>
-<p data-date="ataturk"></p>
-<p data-desc="ataturk"></p>
-<a class="letter-link" href="ataturk_letter.html" data-link="ataturk"></a>
+    <h2 data-title="ataturk"></h2>
+    <p data-date="ataturk"></p>
+    <p data-desc="ataturk"></p>
+    <a class="letter-link" href="ataturk_letter.html" data-link="ataturk"></a>
 </article>
 
 <article>
-<h2 data-title="qasprali"></h2>
-<p data-date="qasprali"></p>
-<p data-desc="qasprali"></p>
-<a class="letter-link" href="qasprali_letter.html" data-link="qasprali"></a>
+    <h2 data-title="qasprali"></h2>
+    <p data-date="qasprali"></p>
+    <p data-desc="qasprali"></p>
+    <a class="letter-link" href="qasprali_letter.html" data-link="qasprali"></a>
 </article>
 
 <article>
-<h2 data-title="taghiyev"></h2>
-<p data-date="taghiyev"></p>
-<p data-desc="taghiyev"></p>
-<a class="letter-link" href="taghiyev_letter.html" data-link="taghiyev"></a>
+    <h2 data-title="taghiyev"></h2>
+    <p data-date="taghiyev"></p>
+    <p data-desc="taghiyev"></p>
+    <a class="letter-link" href="taghiyev_letter.html" data-link="taghiyev"></a>
 </article>
 
 </div>
@@ -267,120 +318,146 @@ Nəriman Nərimanovun tarixi məktublarını oxuyun və irsimizi kəşf edin.
 </footer>
 
 <script>
+
 const translations = {
+
 az: {
-pageTitle: "Nəriman Nərimanovun Xatirə Muzeyi",
-mainTitle: "Tarixi məktublarla tanış olun",
-mainDesc: "Nəriman Nərimanovun tarixi məktublarını oxuyun və irsimizi kəşf edin.",
-museumTitle: "Nəriman Nərimanovun Xatirə Muzeyi",
-museumDesc: "6000-dən çox eksponatın qorunduğu tarixi məkan.",
-footer: "2026",
-read: "Məktubu oxuyun",
-description: "Muzeydə qorunan tarixi məktubla tanış olun.",
-letters: {
-najaf: {
-title: "N. Nərimanovun oğlu Nəcəfə bitməmiş məktubu",
-date: "Moskva, 28 yanvar 1925-ci il"
-},
-lenin: {
-title: "Nəriman Nərimanovun Leninə məktubu",
-date: "Tarixi məktub"
-},
-gulsum: {
-title: "Gülsüm Nərimanovanın və Nəcəf Nərimanovun məktubları",
-date: "1941–1943-cü illər"
-},
-ataturk: {
-title: "Nəriman Nərimanovun Mustafa Kamal Atatürkə məktubu",
-date: "Tarixi məktub"
-},
-qasprali: {
-title: "Nəriman Nərimanovun İsmayıl bəy Qaspıralıya məktubu",
-date: "Tarixi məktub"
-},
-taghiyev: {
-title: "Nəriman Nərimanovun Hacı Zeynalabdin Tağıyevə məktubu",
-date: "Tarixi məktub"
-}
-}
+    pageTitle: "Nəriman Nərimanovun Xatirə Muzeyi",
+    mainTitle: "Tarixi məktublarla tanış olun",
+    mainDesc: "Nəriman Nərimanovun tarixi məktublarını oxuyun və irsimizi kəşf edin.",
+    museumTitle: "Nəriman Nərimanovun Xatirə Muzeyi",
+    museumDesc: "6000-dən çox eksponatın qorunduğu tarixi məkan.",
+    footer: "2026",
+    read: "Məktubu oxuyun",
+    description: "Muzeydə qorunan tarixi məktubla tanış olun.",
+
+    letters: {
+
+        najaf: {
+            title: "N. Nərimanovun oğlu Nəcəfə bitməmiş məktubu",
+            date: "Moskva, 28 yanvar 1925-ci il"
+        },
+
+        lenin: {
+            title: "Nəriman Nərimanovun Leninə məktubu",
+            date: "Tarixi məktub"
+        },
+
+        gulsum: {
+            title: "Gülsüm Nərimanovanın və Nəcəf Nərimanovun məktubları",
+            date: "1941–1943-cü illər"
+        },
+
+        ataturk: {
+            title: "Nəriman Nərimanovun Mustafa Kamal Atatürkə məktubu",
+            date: "Tarixi məktub"
+        },
+
+        qasprali: {
+            title: "Nəriman Nərimanovun İsmayıl bəy Qaspıralıya məktubu",
+            date: "Tarixi məktub"
+        },
+
+        taghiyev: {
+            title: "Nəriman Nərimanovun Hacı Zeynalabdin Tağıyevə məktubu",
+            date: "Tarixi məktub"
+        }
+    }
 },
 
 ru: {
-pageTitle: "Мемориальный музей Наримана Нариманова",
-mainTitle: "Познакомьтесь с историческими письмами",
-mainDesc: "Читайте исторические письма Наримана Нариманова и открывайте для себя наше наследие.",
-museumTitle: "Мемориальный музей Наримана Нариманова",
-museumDesc: "Историческое место, где хранится более 6000 экспонатов.",
-footer: "2026",
-read: "Прочитать письмо",
-description: "Познакомьтесь с историческим письмом, хранящимся в музее.",
-letters: {
-najaf: {
-title: "Незаконченное письмо Н. Нариманова сыну Наджафу",
-date: "Москва, 28 января 1925 года"
-},
-lenin: {
-title: "Письмо Наримана Нариманова Ленину",
-date: "Историческое письмо"
-},
-gulsum: {
-title: "Письма Гюльсум Наримановой и Наджафа Нариманова",
-date: "1941–1943 годы"
-},
-ataturk: {
-title: "Письмо Наримана Нариманова Мустафе Кемалю Ататюрку",
-date: "Историческое письмо"
-},
-qasprali: {
-title: "Письмо Наримана Нариманова Исмаилу бею Гаспринскому",
-date: "Историческое письмо"
-},
-taghiyev: {
-title: "Письмо Наримана Нариманова Гаджи Зейналабдину Тагиеву",
-date: "Историческое письмо"
-}
-}
+    pageTitle: "Мемориальный музей Наримана Нариманова",
+    mainTitle: "Познакомьтесь с историческими письмами",
+    mainDesc: "Читайте исторические письма Наримана Нариманова и открывайте для себя наше наследие.",
+    museumTitle: "Мемориальный музей Наримана Нариманова",
+    museumDesc: "Историческое место, где хранится более 6000 экспонатов.",
+    footer: "2026",
+    read: "Прочитать письмо",
+    description: "Познакомьтесь с историческим письмом, хранящимся в музее.",
+
+    letters: {
+
+        najaf: {
+            title: "Незаконченное письмо Н. Нариманова сыну Наджафу",
+            date: "Москва, 28 января 1925 года"
+        },
+
+        lenin: {
+            title: "Письмо Наримана Нариманова Ленину",
+            date: "Историческое письмо"
+        },
+
+        gulsum: {
+            title: "Письма Гюльсум Наримановой и Наджафа Нариманова",
+            date: "1941–1943 годы"
+        },
+
+        ataturk: {
+            title: "Письмо Наримана Нариманова Мустафе Кемалю Ататюрку",
+            date: "Историческое письмо"
+        },
+
+        qasprali: {
+            title: "Письмо Наримана Нариманова Исмаилу бею Гаспринскому",
+            date: "Историческое письмо"
+        },
+
+        taghiyev: {
+            title: "Письмо Наримана Нариманова Гаджи Зейналабдину Тагиеву",
+            date: "Историческое письмо"
+        }
+    }
 },
 
 en: {
-pageTitle: "N. Narimanov Memorial Museum",
-mainTitle: "Explore the Historical Letters",
-mainDesc: "Read the historical letters of Nariman Narimanov and discover our heritage.",
-museumTitle: "N. Narimanov Memorial Museum",
-museumDesc: "A historic place preserving more than 6,000 exhibits.",
-footer: "2026",
-read: "Read the Letter",
-description: "Explore the historical letter preserved in the museum.",
-letters: {
-najaf: {
-title: "N. Narimanov's Unfinished Letter to His Son Najaf",
-date: "Moscow, 28 January 1925"
-},
-lenin: {
-title: "Letter from Nariman Narimanov to Lenin",
-date: "Historical letter"
-},
-gulsum: {
-title: "Letters of Gulsum Narimanova and Najaf Narimanov",
-date: "1941–1943"
-},
-ataturk: {
-title: "Letter from Nariman Narimanov to Mustafa Kemal Atatürk",
-date: "Historical letter"
-},
-qasprali: {
-title: "Letter from Nariman Narimanov to Ismail Bey Gasprinski",
-date: "Historical letter"
-},
-taghiyev: {
-title: "Letter from Nariman Narimanov to Haji Zeynalabdin Taghiyev",
-date: "Historical letter"
+    pageTitle: "N. Narimanov Memorial Museum",
+    mainTitle: "Explore the Historical Letters",
+    mainDesc: "Read the historical letters of Nariman Narimanov and discover our heritage.",
+    museumTitle: "N. Narimanov Memorial Museum",
+    museumDesc: "A historic place preserving more than 6,000 exhibits.",
+    footer: "2026",
+    read: "Read the Letter",
+    description: "Explore the historical letter preserved in the museum.",
+
+    letters: {
+
+        najaf: {
+            title: "N. Narimanov's Unfinished Letter to His Son Najaf",
+            date: "Moscow, 28 January 1925"
+        },
+
+        lenin: {
+            title: "Letter from Nariman Narimanov to Lenin",
+            date: "Historical letter"
+        },
+
+        gulsum: {
+            title: "Letters of Gulsum Narimanova and Najaf Narimanov",
+            date: "1941–1943"
+        },
+
+        ataturk: {
+            title: "Letter from Nariman Narimanov to Mustafa Kemal Atatürk",
+            date: "Historical letter"
+        },
+
+        qasprali: {
+            title: "Letter from Nariman Narimanov to Ismail Bey Gasprinski",
+            date: "Historical letter"
+        },
+
+        taghiyev: {
+            title: "Letter from Nariman Narimanov to Haji Zeynalabdin Taghiyev",
+            date: "Historical letter"
+        }
+    }
 }
-}
-}
+
 };
 
+
 function changeLanguage(lang) {
+
     const t = translations[lang];
 
     document.documentElement.lang = lang;
@@ -418,10 +495,15 @@ function changeLanguage(lang) {
         lang === "az" ? "btnAz" :
         lang === "ru" ? "btnRu" : "btnEn"
     ).classList.add("active");
+
 }
 
 changeLanguage("az");
+
 </script>
+
+<!-- ICOM DEMHIST LOGO -->
+
 <div style="
     display:flex;
     justify-content:center;
@@ -432,10 +514,6 @@ changeLanguage("az");
     padding:5px;
 ">
 
-    <img src="PHOTO-2025-04-07-12-16-59-removebg-preview.png"
-         alt="N. Narimanov Memorial Museum"
-         style="width:190px; height:125px; object-fit:contain;">
-
     <img src="M_DEMHIST_NEW.png"
          alt="ICOM DEMHIST"
          style="width:190px; height:125px; object-fit:contain;">
@@ -444,11 +522,12 @@ changeLanguage("az");
 
 <p style="
     text-align:center;
-    font-size:12px;
-    color:#777;
-    margin:0 auto 15px;
-<p style="text-align:center; font-size:14px; color:#666; margin-bottom:30px;">
+    font-size:14px;
+    color:#666;
+    margin-bottom:30px;
+">
 Project implemented with the support of ICOM DEMHIST
 </p>
+
 </body>
 </html>
